@@ -647,8 +647,32 @@
                     </div>
                 </article>
             </section>
+
+            <p id="no-results" class="no-results" hidden>No videos found.</p>
         </main>
     </div>
+
+    <!-- Video Player Modal -->
+    <dialog id="video-modal" class="video-modal" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title" class="modal-title">Video Title</h2>
+                <button type="button" id="close-modal-btn" class="close-modal-btn" aria-label="Close video player">
+                    <i class="material-icons" aria-hidden="true">close</i>
+                </button>
+            </div>
+
+            <video id="modal-video" class="modal-video" controls autoplay playsinline></video>
+
+            <div class="modal-info">
+                <img id="modal-avatar" class="channel-avatar" alt="">
+                <div>
+                    <p id="modal-channel" class="channel-name"></p>
+                    <p id="modal-stats" class="video-stats"></p>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
     <script src="script.js"></script>
 </body>
