@@ -4,7 +4,7 @@ A responsive YouTube homepage clone built with semantic HTML5, CSS3, and vanilla
 
 ## Live Demo
 
-- **Live Site:** https://your-site-name.netlify.app
+- **Live Site:** https://neo-khotle.github.io/youtube-clone2/
 ---
 
 ## Features
