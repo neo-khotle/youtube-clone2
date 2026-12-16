@@ -28,6 +28,14 @@
 
         <!-- Search Bar -->
         <div class="header-center">
+            <button
+                type="button"
+                id="search-back-btn"
+                class="search-back-btn"
+                aria-label="Close search">
+                <i class="material-icons" aria-hidden="true">arrow_back</i>
+            </button>
+
             <form class="search-form" role="search">
                 <label class="visually-hidden" for="search-input">Search</label>
                 <input id="search-input" type="search" placeholder="Search" name="search">
@@ -50,14 +58,29 @@
             <button type="button" class="icon-btn" aria-label="Notifications">
                 <i class="material-icons" aria-hidden="true">notifications_none</i>
             </button>
-            <img src="assets/profile-img.jpg" class="user-avatar" alt="User account profile">
+            <button type="button" class="profile-btn" aria-label="User profile">
+                <img src="assets/profile-img.jpg" class="user-avatar" alt="">
+            </button>
         </div>
     </header>
 
     <!-- Main Application Layout -->
     <div class="app-layout">
-        <!-- Sidebar Navigation -->
+        <!-- Sidebar Navigation (Desktop collapsible / Mobile & Tablet drawer) -->
         <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation">
+            <div class="sidebar-drawer-header">
+                <button
+                    type="button"
+                    id="drawer-close-btn"
+                    class="menu-btn"
+                    aria-label="Close sidebar">
+                    <i class="material-icons" aria-hidden="true">menu</i>
+                </button>
+                <a href="#" class="brand-logo" aria-label="YouTube Home">
+                    <img src="https://www.vectorlogo.zone/logos/youtube/youtube-ar21.svg" alt="YouTube">
+                </a>
+            </div>
+
             <nav aria-label="Primary navigation">
                 <!-- Home & Shorts -->
                 <section class="sidebar-section sidebar-section-pinned" aria-label="Main">
@@ -251,6 +274,9 @@
                 <p class="copyright">&copy; 2026 Zaio YouTube Clone</p>
             </footer>
         </aside>
+
+        <!-- Dimmed Backdrop for Mobile/Tablet Drawer -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
 
         <!-- Main Video Feed -->
         <main class="video-feed">

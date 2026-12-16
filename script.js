@@ -1,35 +1,61 @@
-// const menuBtn = document.getElementById('menu-btn');
-// const sidebar = document.getElementById('sidebar');
 
-// if (menuBtn && sidebar) {
-//     menuBtn.addEventListener('click', () => {
-//         const isCollapsed = sidebar.classList.toggle('is-collapsed');
-//         menuBtn.setAttribute('aria-expanded', String(!isCollapsed));
-//     });
-// }
+// 1. SIDEBAR TOGGLE (MANUAL FEATURE)
 
-
-// function filterVideos( ){
-// }
-
-// ==========================================
-// 1. SIDEBAR TOGGLE
-// ==========================================
 const menuBtn = document.getElementById('menu-btn');
+const drawerCloseBtn = document.getElementById('drawer-close-btn');
 const sidebar = document.getElementById('sidebar');
+const sidebarBackdrop = document.getElementById('sidebar-backdrop');
 
-if (menuBtn && sidebar) {
+function openMobileDrawer() {
+    sidebar.classList.add('is-mobile-open');
+    sidebarBackdrop.hidden = false;
+    menuBtn.setAttribute('aria-expanded', 'true');
+}
+
+function closeMobileDrawer() {
+    sidebar.classList.remove('is-mobile-open');
+    sidebarBackdrop.hidden = true;
+    if (window.innerWidth < 1024) {
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+}
+
+if (menuBtn && sidebar && sidebarBackdrop) {
+    // Sync initial aria-expanded for mobile/tablet vs desktop
+    if (window.innerWidth < 1024) {
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
     menuBtn.addEventListener('click', () => {
-        const isCollapsed = sidebar.classList.toggle('is-collapsed');
-        menuBtn.setAttribute('aria-expanded', String(!isCollapsed));
+        if (window.innerWidth >= 1024) {
+            const isCollapsed = sidebar.classList.toggle('is-collapsed');
+            menuBtn.setAttribute('aria-expanded', String(!isCollapsed));
+        } else if (sidebar.classList.contains('is-mobile-open')) {
+            closeMobileDrawer();
+        } else {
+            openMobileDrawer();
+        }
+    });
+
+    if (drawerCloseBtn) {
+        drawerCloseBtn.addEventListener('click', closeMobileDrawer);
+    }
+
+    sidebarBackdrop.addEventListener('click', closeMobileDrawer);
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && sidebar.classList.contains('is-mobile-open')) {
+            closeMobileDrawer();
+        }
     });
 }
 
-// ==========================================
-// 2. LIVE VIDEO SEARCH
-// ==========================================
+// 2. LIVE VIDEO SEARCH & MOBILE SEARCH BAR
+
+const siteHeader = document.querySelector('.site-header');
 const searchForm = document.querySelector('.search-form');
 const searchInput = document.getElementById('search-input');
+const searchBackBtn = document.getElementById('search-back-btn');
 const videoCards = document.querySelectorAll('.video-card');
 const noResults = document.getElementById('no-results');
 
@@ -59,14 +85,43 @@ function filterVideos() {
     }
 }
 
-if (searchForm && searchInput) {
+if (searchForm && searchInput && siteHeader) {
     searchInput.addEventListener('input', filterVideos);
 
     searchForm.addEventListener('submit', (event) => {
         event.preventDefault();
+
+        // On mobile, first tap on the magnifying glass opens the search bar
+        if (window.innerWidth <= 767 && !siteHeader.classList.contains('is-search-open')) {
+            siteHeader.classList.add('is-search-open');
+            searchInput.focus();
+            return;
+        }
+
         filterVideos();
     });
 }
+
+if (searchBackBtn && siteHeader && searchInput) {
+    searchBackBtn.addEventListener('click', () => {
+        siteHeader.classList.remove('is-search-open');
+        // Remove the next two lines if you want to keep filtered results after closing search
+        searchInput.value = '';
+        filterVideos();
+    });
+}
+
+// Clean up mobile states if the user resizes the window
+window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024 && sidebar) {
+        closeMobileDrawer();
+        menuBtn.setAttribute('aria-expanded', String(!sidebar.classList.contains('is-collapsed')));
+    }
+
+    if (window.innerWidth > 767 && siteHeader) {
+        siteHeader.classList.remove('is-search-open');
+    }
+});
 
 // ==========================================
 // 3. CLICK-TO-WATCH VIDEO PLAYER MODAL
