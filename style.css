@@ -558,7 +558,7 @@ body {
         overflow-x: hidden;
     }
 
-    .sidebar.is-collapsed + .video-feed {
+    .sidebar.is-collapsed ~ .video-feed {
         width: calc(100% - 72px);
     }
 
